@@ -21,6 +21,7 @@ import CopyIcon from "@/modules/shared/assets/svgs/copy.svg";
 import ArrowUpRightIcon from "@/modules/shared/assets/svgs/share-icon.svg";
 import { TextField } from "@/modules/shared/component/TextField";
 import { QRCodeSVG } from "qrcode.react";
+import { SchoolInitialsLogo } from "@/modules/shared/component/SchoolInitialsLogo/SchoolInitialsLogo";
 import { Printer } from "lucide-react";
 
 export const DashboardProfileSetting = () => {
@@ -112,7 +113,7 @@ export const DashboardProfileSetting = () => {
           <div class="container">
             ${schoolLogoUrl
         ? `<div class="logo-wrap"><img src="${schoolLogoUrl}" alt="${schoolName} logo" class="logo" /></div>`
-        : ""
+        : `<div class="logo-wrap" style="background:#0C4A6E; color:#F0F9FF; font-family: sans-serif; font-weight: bold; font-size: 32px;">${(schoolName || "School").trim().split(/\\s+/).filter(Boolean).length >= 2 ? (schoolName || "School").trim().split(/\\s+/).filter(Boolean)[0][0].toUpperCase() + (schoolName || "School").trim().split(/\\s+/).filter(Boolean)[1][0].toUpperCase() : (schoolName || "School").trim().substring(0, 2).toUpperCase()}</div>`
       }
             <div class="title">${schoolName}<br /><span class="title-sub">Attendance QR Code</span></div>
             <div class="subtitle">Parents can scan this QR code to take attendance for their children.</div>
@@ -622,11 +623,13 @@ export const DashboardProfileSetting = () => {
             className="md:w-[620px] w-[90vw] p-6! rounded-md!"
           >
             <Box className="flex flex-col items-center gap-4 text-center">
-              {schoolLogoUrl && (
-                <Box className="h-[88px] w-[88px] rounded-xl border border-border-lightGray bg-white overflow-hidden flex items-center justify-center">
+              <Box className="h-[88px] w-[88px] rounded-xl border border-border-lightGray bg-white overflow-hidden flex items-center justify-center">
+                {schoolLogoUrl ? (
                   <img src={schoolLogoUrl} alt={`${schoolName} logo`} className="h-full w-full object-contain" />
-                </Box>
-              )}
+                ) : (
+                  <SchoolInitialsLogo name={schoolName} className="h-full w-full text-2xl" />
+                )}
+              </Box>
               <Typography className="text-2xl! font-bold! text-[#022F2F]!">
                 {schoolName} <br /><small className="text-sm! text-text-tertiary/70!">Attendance QR Code</small>
               </Typography>

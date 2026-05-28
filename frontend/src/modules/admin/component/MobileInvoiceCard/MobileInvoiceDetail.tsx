@@ -17,6 +17,7 @@ import { NAIRA } from "@/constants";
 import { formatAmount } from "@/utils/hooks/formatNumber";
 import Image from "next/image";
 import SchoolLogo from "@/modules/shared/assets/svgs/school-logo.svg";
+import { SchoolInitialsLogo } from "@/modules/shared/component/SchoolInitialsLogo/SchoolInitialsLogo";
 import Notifications from "@/modules/admin/component/Notifications/notifications";
 
 const MOBILE_STATUS_STYLES: Record<string, { bg: string; text: string; dot: string }> = {
@@ -143,6 +144,8 @@ export const MobileInvoiceDetail: React.FC<MobileInvoiceDetailProps> = ({ invoic
                         height={40}
                         className="w-full h-full object-contain"
                       />
+                    ) : schoolName ? (
+                      <SchoolInitialsLogo name={schoolName} className="w-full h-full text-lg" />
                     ) : (
                       <SchoolLogo className="w-8 h-8" />
                     )}

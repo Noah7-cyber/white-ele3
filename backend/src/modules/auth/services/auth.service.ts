@@ -466,7 +466,7 @@ export class AuthService {
 
       if (requestedRole) {
         const hasRequestedRoleAssociation = await this.hasRoleAssociation(activeUser.id, requestedRole, contextSchoolId);
-        if (!hasRequestedRoleAssociation) {
+        if (!hasRequestedRoleAssociation && activeUser.role !== UserRole.ADMIN) {
           return {
             success: false,
             message: AUTH_MESSAGES.ROLE_ACCOUNT_NOT_FOUND,
@@ -504,8 +504,13 @@ export class AuthService {
         }
 
         // This might happen if they have a User record but no role associations yet
-        // We'll proceed with the authenticated record's defaults
-        requestedRole = activeUser.role;
+        // If their base role is admin, let them proceed with admin role so they can create a school.
+        if (activeUser.role === UserRole.ADMIN) {
+          requestedRole = UserRole.ADMIN;
+        } else {
+          // We'll proceed with the authenticated record's defaults
+          requestedRole = activeUser.role;
+        }
       }
 
       activeUser.role = requestedRole!;

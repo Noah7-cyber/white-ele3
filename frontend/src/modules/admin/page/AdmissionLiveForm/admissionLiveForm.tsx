@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { SchoolLogoLoading } from "@/components/Loading/SchoolLogoLoading";
 import useAdmissionForm from "@/modules/admin/page/AdmissionForm/hooks/useForm";
 import WhitePenguinLogo from "@/modules/shared/assets/images/LOGO (1).svg";
+import { SchoolInitialsLogo } from "@/modules/shared/component/SchoolInitialsLogo/SchoolInitialsLogo";
 import SubmissionSuccess from "../../component/AdmissionForms/SubmissionSuccess/submissionSuccess";
 import QuestionCard from "../../component/AdmissionForms/QuestionCard/questionCard";
 import classNames from "classnames";
@@ -368,6 +369,8 @@ const AdmissionLiveForm = ({
                 alt={schoolName || "School"}
                 className="w-16 h-16 object-contain"
               />
+            ) : schoolName ? (
+              <SchoolInitialsLogo name={schoolName} className="w-16 h-16 text-2xl" />
             ) : (
               <WhitePenguinLogo />
             )}
