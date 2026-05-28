@@ -10,6 +10,7 @@ import { dateFormatter } from "@/utils/helpers";
 import { formatAmount } from "@/utils/hooks/formatNumber";
 import { NAIRA } from "@/constants";
 import { INVOICE_STATUS_STYLES } from "@/modules/shared/component/InvoicePreviewModal/InvoicePreviewContent";
+import { SchoolInitialsLogo } from "@/modules/shared/component/SchoolInitialsLogo/SchoolInitialsLogo";
 
 const lineIcons = [ApartmentIcon, CheckroomIcon, CategoryIcon];
 
@@ -36,6 +37,8 @@ export function InvoiceViewMobile({ invoice, status }: InvoiceViewMobileProps) {
               height={64}
               className="max-h-14 w-auto object-contain"
             />
+          ) : school?.schoolName ? (
+            <SchoolInitialsLogo name={school.schoolName} className="h-14 w-14 text-xl" />
           ) : (
             <Typography className="!text-center !text-lg !font-bold !text-[#022F2F]">
               {school?.schoolName || "School"}

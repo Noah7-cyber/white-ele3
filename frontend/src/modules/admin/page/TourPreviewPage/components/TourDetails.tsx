@@ -4,6 +4,7 @@ import ClockIcon from "@/modules/shared/assets/svgs/clock-Icon.svg";
 import GlobeIcon from "@/modules/shared/assets/svgs/globe.svg";
 import SchoolLogo from "@/modules/shared/assets/svgs/schoolLogo.svg";
 import CalendarIcon from "@/modules/shared/assets/svgs/calendarLinear.svg";
+import { SchoolInitialsLogo } from "@/modules/shared/component/SchoolInitialsLogo/SchoolInitialsLogo";
 import { TourContext } from "../../../../../contexts/TourContext";
 import { useContext } from "react";
 import { Tours } from "@/services/tour.service";
@@ -25,7 +26,8 @@ const TourDetailsPanel: React.FC<{ tourData: Tours | undefined; slot: TimeSlot |
   const schoolMail = tourData?.school?.email || requestBody?.basicInfo?.schoolMail;
   const phoneNumber = tourData?.school?.phoneNumber || requestBody?.basicInfo?.phoneNumber;
   const schoolLogoUrl =
-    tourData?.school?.schoolLogoUrl || requestBody?.basicInfo?.schoolLogoUrl || SchoolLogo;
+    tourData?.school?.schoolLogoUrl || requestBody?.basicInfo?.schoolLogoUrl || null;
+  const schoolName = tourData?.school?.schoolName || (requestBody?.basicInfo as any)?.schoolName || "School";
 
   // Calculate date and time strings only if in the booking stage
   if (isBookingStage && slot) {
@@ -53,7 +55,11 @@ const TourDetailsPanel: React.FC<{ tourData: Tours | undefined; slot: TimeSlot |
   return (
     <div className="p-6 border-r border-gray-100 shrink-0 w-full lg:w-[30%] min-w-80">
       <div className="flex items-start mb-4">
-        <Image src={schoolLogoUrl} alt="School Logo" width={60} height={60} />
+        {schoolLogoUrl && typeof schoolLogoUrl === "string" ? (
+          <Image src={schoolLogoUrl} alt="School Logo" width={60} height={60} className="object-contain" />
+        ) : (
+          <SchoolInitialsLogo name={schoolName} className="w-[60px] h-[60px] text-xl" />
+        )}
       </div>
 
       <div className="">

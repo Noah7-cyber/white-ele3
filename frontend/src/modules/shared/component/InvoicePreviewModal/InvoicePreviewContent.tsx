@@ -8,6 +8,7 @@ import { dateFormatter } from "@/utils/helpers";
 import { formatAmount } from "@/utils/hooks/formatNumber";
 import { NAIRA } from "@/constants";
 import { CashViewer } from "../CashViewer";
+import { SchoolInitialsLogo } from "@/modules/shared/component/SchoolInitialsLogo/SchoolInitialsLogo";
 
 export const INVOICE_STATUS_STYLES: Record<string, string> = {
   Paid: "bg-[#E6FFF3] text-[#0A8A4C]",
@@ -98,7 +99,7 @@ export const InvoicePreviewContent = forwardRef<HTMLDivElement, InvoicePreviewCo
         <div className="flex items-start pt-6 justify-between gap-6">
           <div className="flex-1 max-w-sm">
             <Box className="h-16 w-16 mb-3">
-              {school?.schoolLogoUrl && (
+              {school?.schoolLogoUrl ? (
                 <img
                   src={school?.schoolLogoUrl}
                   width={100}
@@ -106,7 +107,9 @@ export const InvoicePreviewContent = forwardRef<HTMLDivElement, InvoicePreviewCo
                   alt=""
                   className="h-full w-full object-contain"
                 />
-              )}
+              ) : schoolName ? (
+                <SchoolInitialsLogo name={schoolName} className="h-full w-full text-2xl" />
+              ) : null}
             </Box>
             <h2 className={`!text-2xl font-bold text-${brandColor} leading-tight`}>{schoolName}</h2>
             <p className="mt-3 text-sm text-[#667085]">
